@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Campus Donation Platform</title>
+    <style>
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #6a11cb, #2575fc);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+          width: 100%;
+          background: rgba(255, 255, 255, 0.9);
+          padding: 15px 30px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h2 {
+          color: #333;
+        }
+
+        .navbar a {
+          text-decoration: none;
+          background: #ff4757;
+          color: white;
+          padding: 8px 15px;
+          border-radius: 5px;
+          font-size: 14px;
+          transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+          background: #e84118;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+          background-color: #ffffff;
+          padding: 30px;
+          border-radius: 12px;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+          max-width: 600px;
+          width: 90%;
+          margin: 30px auto;
+          animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h1 {
+          text-align: center;
+          color: #222;
+          margin-bottom: 25px;
+          font-size: 26px;
+        }
+
+        form {
+          margin-bottom: 20px;
+        }
+
+        input {
+          width: 100%;
+          padding: 12px 15px;
+          margin-bottom: 15px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+          font-size: 15px;
+          transition: all 0.2s ease;
+        }
+
+        input:focus {
+          border-color: #2575fc;
+          outline: none;
+          box-shadow: 0 0 6px rgba(37, 117, 252, 0.4);
+        }
+
+        button {
+          width: 100%;
+          padding: 14px;
+          background: linear-gradient(135deg, #007bff, #0056b3);
+          border: none;
+          color: white;
+          font-size: 16px;
+          font-weight: bold;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 15px rgba(0, 91, 187, 0.4);
+        }
+
+        #donationResult {
+          text-align: center;
+          margin-top: 10px;
+          font-weight: 500;
+          color: #28a745;
+        }
+
+        /* Donations List */
+        .donations-list {
+          margin-top: 25px;
+        }
+
+        .donations-list h2 {
+          font-size: 20px;
+          margin-bottom: 15px;
+          color: #444;
+        }
+
+        .donation-item {
+          background: #f8f9fa;
+          padding: 15px;
+          margin-bottom: 10px;
+          border-radius: 8px;
+          border-left: 5px solid #2575fc;
+          transition: transform 0.2s;
+        }
+
+        .donation-item:hover {
+          transform: translateX(5px);
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+    </style>
+</head>
+
+<body>
+<!-- Navbar -->
+<div class="navbar">
+    <h2>Campus Donation Platform</h2>
+    <a href="login.html">Logout</a>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard-container">
+    <h1>Donor Dashboard</h1>
+    <form id="donationForm">
+        <input type="text" id="itemName" placeholder="Item Name" required>
+        <input type="number" id="quantity" placeholder="Quantity" required>
+        <input type="text" id="description" placeholder="Description (Optional)">
+        <button type="submit">Add Donation</button>
+    </form>
+    <p id="donationResult"></p>
+
+    <!-- Donations List -->
+    <div class="donations-list">
+        <h2>My Donations</h2>
+        <div id="donationsContainer"></div>
+    </div>
+</div>
+
+<script>
+    const donationsContainer = document.getElementById('donationsContainer');
+    const donationResult = document.getElementById('donationResult');
+
+    document.getElementById('donationForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const donationData = {
+        email: "donor@campus.com",  // Fixed donor email (for now)
+        itemName: document.getElementById('itemName').value,
+        quantity: parseInt(document.getElementById('quantity').value),
+        description: document.getElementById('description').value
+      };
+
+      // API call to backend
+      const response = await fetch('http://localhost:8080/donations/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(donationData)
+      });
+
+      if (response.ok) {
+        donationResult.innerText = '✅ Donation listed successfully!';
+
+        // Add to donations list on UI
+        const donationItem = document.createElement('div');
+        donationItem.classList.add('donation-item');
+        donationItem.innerHTML = `
+          <strong>${donationData.itemName}</strong>
+          (Qty: ${donationData.quantity}) <br>
+          <small>${donationData.description || 'No description provided'}</small>
+        `;
+        donationsContainer.prepend(donationItem);
+
+        // Clear form
+        document.getElementById('donationForm').reset();
+      } else {
+        donationResult.innerText = '❌ Failed to list donation.';
+      }
+    });
+</script>
+</body>
+
+</html>

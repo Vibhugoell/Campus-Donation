@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Campus Donation Platform</title>
+    <style>
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #6a11cb, #2575fc);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+        }
+
+        .register-container {
+          background-color: #ffffff;
+          padding: 40px 30px;
+          border-radius: 12px;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+          max-width: 420px;
+          width: 90%;
+          animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+          text-align: center;
+          color: #222;
+          margin-bottom: 25px;
+          font-size: 26px;
+        }
+
+        input,
+        select {
+          width: 100%;
+          padding: 12px 15px;
+          margin-bottom: 18px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+          font-size: 15px;
+          transition: all 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+          border-color: #2575fc;
+          outline: none;
+          box-shadow: 0 0 6px rgba(37, 117, 252, 0.4);
+        }
+
+        select {
+          background-color: #fff;
+          appearance: none;
+          cursor: pointer;
+        }
+
+        button {
+          width: 100%;
+          padding: 14px;
+          background: linear-gradient(135deg, #28a745, #218838);
+          border: none;
+          color: white;
+          font-size: 16px;
+          font-weight: bold;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 15px rgba(33, 136, 56, 0.4);
+        }
+
+        #registerResult {
+          text-align: center;
+          margin-top: 20px;
+          color: #333;
+          font-weight: 500;
+          font-size: 15px;
+        }
+
+        #registerResult a {
+          display: inline-block;
+          margin-top: 10px;
+          text-decoration: none;
+          color: #2575fc;
+          font-weight: bold;
+          transition: color 0.2s;
+        }
+
+        #registerResult a:hover {
+          color: #6a11cb;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @media (max-width: 480px) {
+          .register-container {
+            padding: 30px 20px;
+          }
+
+          h2 {
+            font-size: 22px;
+          }
+
+          input,
+          select,
+          button {
+            font-size: 14px;
+          }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+    <h2>User Registration</h2>
+    <form id="registerForm">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <select id="role" required>
+            <option value="" disabled selected>Select Role</option>
+            <option value="DONOR">Donor</option>
+            <option value="NGO">NGO</option>
+        </select>
+        <button type="submit">Register</button>
+    </form>
+    <p id="registerResult"></p>
+</div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Get values (backend connection later)
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+
+      // Show success message
+      document.getElementById("registerResult").innerHTML =
+        `✅ Registration successful for <b>${username}</b>! <br>
+        You can now <a href="login.html">Login here</a>.`;
+
+      // Reset form
+      document.getElementById("registerForm").reset();
+    });
+</script>
+
+</body>
+
+</html>
